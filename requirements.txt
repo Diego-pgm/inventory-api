@@ -1,0 +1,5 @@
+boto3
+fastapi[standard]
+psycopg2-binary
+pydantic
+botocore[crt]
