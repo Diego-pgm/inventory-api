@@ -44,4 +44,12 @@ def get_items():
     with session.cursor() as cur:
         cur.execute("""SELECT * from inventory""")
         data = [to_dict(item) for item in cur.fetchall()]
-        return parse_list(data)
+    session.close()
+    return parse_list(data)
+
+def add_item(nombre: str, cantidad: int):
+    session = get_session()
+    with session.cursor() as cur:
+        cur.execute("INSERT INTO inventory (nombre, cantidad) VALUES (%s, %s)", [nombre, cantidad])
+    session.commit()
+    session.close()
